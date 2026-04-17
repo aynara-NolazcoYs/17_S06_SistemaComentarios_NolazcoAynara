@@ -1,0 +1,86 @@
+<div class="container">
+  <h1>Gestión de Comentarios</h1>
+
+  <h3>Agregar Comentario</h3>
+  <div class="form-container">
+    <form (ngSubmit)="enviarComentario()">
+      <div class="form-row">
+        <input 
+          type="text" 
+          [(ngModel)]="nuevoComentario.name" 
+          name="name" 
+          placeholder="Nombre" 
+          [disabled]="isLoading"
+          required
+        >
+        <input 
+          type="email" 
+          [(ngModel)]="nuevoComentario.email" 
+          name="email" 
+          placeholder="Email" 
+          [disabled]="isLoading"
+          required
+        >
+        <textarea 
+          [(ngModel)]="nuevoComentario.body" 
+          name="body" 
+          placeholder="Comentario" 
+          [disabled]="isLoading"
+          required
+        ></textarea>
+        <button 
+          type="submit" 
+          [disabled]="isLoading"
+          [class.loading]="isLoading"
+        >
+          {{ isLoading ? 'Enviando...' : 'Agregar' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div *ngIf="mensaje" class="mensaje exito">
+    ✅ {{ mensaje }}
+  </div>
+
+  <div *ngIf="errorMensaje" class="mensaje error">
+    ❌ {{ errorMensaje }}
+  </div>
+
+  <h3>Lista de Comentarios</h3>
+
+  <div class="comentarios-header" *ngIf="comentarios.length > 0">
+    <div class="contador">
+      <span class="contador-numero">{{ comentarios.length }}</span>
+      <span class="contador-texto">{{ comentarios.length === 1 ? 'Comentario' : 'Comentarios' }}</span>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading && comentarios.length === 0" class="loading-spinner">
+    <p>Cargando comentarios...</p>
+  </div>
+
+  <div *ngIf="!isLoading && comentarios.length === 0 && !errorMensaje" class="empty-state">
+    <p>No hay comentarios disponibles</p>
+  </div>
+
+  <div class="comentarios-grid" *ngIf="comentarios.length > 0">
+    <div class="comentario-card" *ngFor="let c of comentarios; let i = index">
+      <div class="card-header">
+        <div class="card-id">{{ c.id || (i + 1) }}</div>
+        <div class="card-name">{{ c.name }}</div>
+      </div>
+      <div class="card-email">
+        <span class="email-icon">✉️</span>
+        {{ c.email }}
+      </div>
+      <div class="card-body">
+        {{ c.body }}
+      </div>
+      <div class="card-footer">
+        <span class="fecha-icon">📅</span>
+        <span class="card-fecha">{{ c.fecha || 'Sin fecha' }}</span>
+      </div>
+    </div>
+  </div>
+</div>
